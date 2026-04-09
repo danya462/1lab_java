@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="430.0" prefWidth="640.0"
+            xmlns="http://javafx.com/javafx/8.0.171"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="converter.controller.ConverterController">
+    <center>
+        <VBox spacing="14.0" BorderPane.alignment="CENTER"
+              style="-fx-background-color: linear-gradient(to bottom, #f8fbff, #eef4ff);">
+            <padding>
+                <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+            </padding>
+
+            <Label text="&#1050;&#1086;&#1085;&#1074;&#1077;&#1088;&#1090;&#1077;&#1088; &#1074;&#1088;&#1077;&#1084;&#1077;&#1085;&#1080; (MVC)"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+            <Label wrapText="true"
+                   text="&#1042;&#1072;&#1088;&#1080;&#1072;&#1085;&#1090; 15: &#1087;&#1077;&#1088;&#1077;&#1074;&#1086;&#1076; &#1084;&#1077;&#1078;&#1076;&#1091; &#1077;&#1076;&#1080;&#1085;&#1080;&#1094;&#1072;&#1084;&#1080; &#1074;&#1088;&#1077;&#1084;&#1077;&#1085;&#1080; &#1089; &#1076;&#1086;&#1087;&#1086;&#1083;&#1085;&#1080;&#1090;&#1077;&#1083;&#1100;&#1085;&#1099;&#1084; &#1074;&#1099;&#1074;&#1086;&#1076;&#1086;&#1084; Unix Timestamp, &#1095;&#1077;&#1083;&#1086;&#1074;&#1077;&#1082;&#1086;&#1095;&#1080;&#1090;&#1072;&#1077;&#1084;&#1086;&#1075;&#1086; &#1092;&#1086;&#1088;&#1084;&#1072;&#1090;&#1072; &#1080; &#1092;&#1086;&#1088;&#1084;&#1072;&#1090;&#1080;&#1088;&#1086;&#1074;&#1072;&#1085;&#1080;&#1103; &#1076;&#1072;&#1090;&#1099;/&#1074;&#1088;&#1077;&#1084;&#1077;&#1085;&#1080;."
+                   style="-fx-text-fill: #334155;"/>
+
+            <TextField fx:id="valueField"
+                       promptText="&#1042;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1095;&#1080;&#1089;&#1083;&#1086;, &#1085;&#1072;&#1087;&#1088;&#1080;&#1084;&#1077;&#1088; 1.5 &#1080;&#1083;&#1080; 1,5"
+                       style="-fx-font-size: 14px;"/>
+
+            <HBox spacing="12.0">
+                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                    <Label text="&#1048;&#1079; &#1077;&#1076;&#1080;&#1085;&#1080;&#1094;&#1099;"/>
+                    <ComboBox fx:id="fromComboBox" maxWidth="1.7976931348623157E308"/>
+                </VBox>
+
+                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                    <Label text="&#1042; &#1077;&#1076;&#1080;&#1085;&#1080;&#1094;&#1091;"/>
+                    <ComboBox fx:id="toComboBox" maxWidth="1.7976931348623157E308"/>
+                </VBox>
+            </HBox>
+
+            <Button text="&#1050;&#1086;&#1085;&#1074;&#1077;&#1088;&#1090;&#1080;&#1088;&#1086;&#1074;&#1072;&#1090;&#1100;"
+                    onAction="#handleConvert"
+                    defaultButton="true"
+                    maxWidth="1.7976931348623157E308"
+                    style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <Label fx:id="resultLabel"
+                   wrapText="true"
+                   minHeight="150.0"
+                   style="-fx-background-color: #eff6ff; -fx-background-radius: 10; -fx-padding: 14; -fx-text-fill: #0f172a;">
+                <VBox.vgrow>
+                    <Priority fx:constant="ALWAYS"/>
+                </VBox.vgrow>
+            </Label>
+        </VBox>
+    </center>
+</BorderPane>
